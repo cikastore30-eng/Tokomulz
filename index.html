@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TOKOMULZ - Tokomulz APK Store</title>
+<meta name="claude:search" content="Etalase Tokomulz APK Store untuk memilih role Xfar, Oxva, Syam, dan Yxa lalu memesan lewat WhatsApp. Ada pencarian, filter kategori, dan dashboard admin, dengan gaya soft UI biru.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F7FB;--box:#fff;--ink:#2b3350;--mute:#66708f;--blue:#3b6cf0;--line:#e5e9f4;--tint:#eef4ff;--lo:#e5e9f4;color-scheme:light}
+:root[data-theme=dark]{--bg:#131725;--box:#1c2233;--ink:#e8ecf8;--mute:#9aa4c2;--line:#2c344b;--tint:#202a45;--lo:#2c344b;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:400 13px/1.55 Poppins,system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--box);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--box);box-shadow:0 2px 10px #1d27470f;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.logo{font-weight:700;font-size:15px;color:var(--blue);text-decoration:none;margin-right:auto}
+nav{display:none;position:absolute;top:100%;left:10px;width:200px;background:var(--box);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 10px 30px #1d274733}nav.open{display:grid}
+nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:9px}nav a:hover{background:var(--tint)}
+.w{max-width:760px;margin:auto;padding:0 14px}section{margin-top:16px}
+h1{font-size:18px}h2{font-size:14px;margin-bottom:12px}h3{font-size:14px}
+.up,.card{background:var(--box);border:1px solid var(--line);border-radius:18px}.pad,.hero{padding:16px}.hero p{color:var(--mute);margin:4px 0 12px}
+.btn{font:600 12px Poppins,sans-serif;border:1px solid var(--blue);border-radius:10px;padding:8px 13px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-block;text-align:center}
+.soft{background:var(--box);color:var(--ink);border-color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 13px;width:100%;min-width:0}
+.search{display:flex;gap:8px;margin-bottom:12px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.info{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;color:var(--mute)}.info b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.card{padding:12px;border-radius:14px;display:flex;flex-direction:column;gap:5px;min-width:0}.card p,small{color:var(--mute);font-size:11px}
+.badge{align-self:flex-start;background:var(--tint);color:var(--blue);font-size:10px;font-weight:600;border-radius:8px;padding:2px 8px}
+.price{font-size:16px;font-weight:700;color:var(--blue)}
+.act{display:grid;gap:6px;margin-top:auto;padding-top:4px}.act .btn{padding:6px}.act a.btn{background:#1fa971;border-color:#1fa971}
+footer{text-align:center;padding:26px 14px;color:var(--mute);font-size:11px}
+dialog{border:0;border-radius:18px;padding:18px;width:min(360px,92vw);background:var(--box);color:var(--ink)}dialog::backdrop{background:#0b1230aa}
+dialog form,.col{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.row select{width:auto}
+#admin,.admin #store{display:none}.admin #admin{display:block}
+nav{display:block;position:fixed;top:0;bottom:0;right:0;left:auto;width:min(300px,80vw);background:var(--box);overflow-y:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);border:0;border-radius:0;visibility:hidden;transform:translateX(100%);transition:.25s;z-index:20}
+nav.open{display:block;visibility:visible;transform:none;box-shadow:0 0 0 100vmax #0b123077}
+nav a{display:flex;align-items:center;gap:14px;padding:13px 18px;border-radius:0;border-bottom:1px solid var(--line);font-weight:600}
+nav a.act2{color:var(--blue);border-bottom:2px solid var(--blue)}nav a:hover{background:var(--tint)}
+nav svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav small{display:block;font-weight:400}
+.nh{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line);font-weight:700}.nh b{width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center}.nh span{margin-right:auto}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
+nav{right:auto;left:0;transform:translateX(-100%)}nav.open{transform:none}
+</style></head><body>
+<header style="z-index:15">
+<button class="btn soft" id="menu" aria-label="Buka menu">☰</button>
+<a class="logo" href="#beranda">TOKOMULZ</a>
+<a class="btn" target="_blank" rel="noopener" href="https://wa.me/6283179950094">WhatsApp</a>
+<button class="btn soft" id="mode" aria-label="Ganti mode terang atau gelap">🌓</button>
+<nav id="nav" aria-label="Menu"><div class="nh"><b>T</b><span>TOKOMULZ<small>Tokomulz APK Store</small></span><button class="btn soft" aria-label="Tutup menu">✕</button></div><a href="#beranda"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Beranda &amp; Daftar Produk</span></a><a href="#kategori"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Kategori</span></a><a href="#terbaru"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Produk Terbaru</span></a><a href="#terlaris"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 2-6 2 1 3 3 3 4 2-2 2-5 1-9z"/></svg><span>Produk Terlaris</span></a><a href="#promo"><svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9zM8 8h.01"/></svg><span>Promo</span></a><a href="#tentang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>Tentang Kami</span></a><a href="#kontak"><svg viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4z"/></svg><span>Kontak</span></a><a href="#admin"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg><span>Login Admin<small>Khusus pemilik toko</small></span></a></nav>
+</header>
+
+<main class="w">
+<div id="store">
+<section class="up hero" id="beranda"><h1>Selamat Datang di Tokomulz</h1><p>Penyedia berbagai produk APK dan role. Pilih paket, lalu pesan lewat WhatsApp.</p><a class="btn" href="#produk">Jelajahi Produk</a></section>
+<section id="kategori"><div class="chips" id="chips"></div></section>
+<section class="up pad" id="produk"><h2>Daftar Produk</h2>
+<div class="search"><input id="q" type="search" placeholder="Cari nama produk atau kategori..." aria-label="Cari produk"><a class="btn" href="#produk" aria-label="Cari">🔍</a></div>
+<div class="info"><b>Cara pesan</b><br>Tekan Beli Sekarang, kirim pesan otomatisnya di WhatsApp, lalu tunggu konfirmasi.</div>
+<div class="grid" id="list"></div></section>
+<section class="up pad" id="promo"><h2>Promo</h2><p style="margin-bottom:10px">Bingung pilih role? Tanyakan perbedaan tiap paket sebelum membeli.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/6283179950094">Chat WhatsApp</a></section>
+<section class="up pad" id="terbaru"><h2>Produk terbaru</h2><div class="grid" id="new"></div></section>
+<section class="up pad" id="terlaris"><h2>Produk terlaris</h2><div class="grid" id="top"></div></section>
+<section class="up pad" id="tentang"><h2>Tentang Kami</h2><p>Tokomulz APK Store menyediakan role APK Xfar, Oxva, Syam, dan Yxa.</p></section>
+<section class="up pad" id="kontak"><h2>Kontak</h2><p>WhatsApp resmi: +62 831-7995-0094</p></section>
+</div>
+<div id="admin">
+<section><h2>Dashboard admin</h2>
+<form class="up pad col" id="login"><label for="pin">Masukkan kata sandi admin</label><input id="pin" type="password" autocomplete="current-password"><button class="btn">Masuk</button><small id="err"></small></form>
+<div id="panel" hidden>
+<div class="grid" id="stats"></div>
+<section><h2>Manajemen produk dan harga</h2><button class="btn" id="add">Tambah produk</button><div id="mp"></div></section>
+<section><h2>Manajemen kategori</h2><form id="cf" style="display:flex;gap:10px"><input id="cn" placeholder="Nama kategori baru" required><button class="btn">Tambah</button></form><div id="mc"></div></section>
+<section><h2>Manajemen pesanan</h2><div id="mo"></div></section>
+</div></section>
+</div>
+</main>
+<footer>© 2026 TOKOMULZ. Tokomulz APK Store.</footer>
+
+<dialog id="dlg"></dialog>
+<script src="auth.js"></script>
+<script>
+const $=id=>document.getElementById(id),rp=n=>'Rp'+Number(n).toLocaleString('id-ID'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const seed={Xfar:'Fullup:20 VIP:30 Reseller:40 Admin:50 Pather:70 Owner:80',Oxva:'Member:25 Reseller:35 Admin:65 VIP:90',Syam:'Fullup:40 Reseller:80',Yxa:'Fullup:30'};
+let D={cats:Object.keys(seed),items:[],orders:[]},cat='Semua',id=0;
+for(const c in seed)for(const x of seed[c].split(' ')){const[n,h]=x.split(':');D.items.push({id:++id,c,n,h:h*1000,d:`Paket role ${n} kategori ${c}. Detail fitur dikonfirmasi lewat WhatsApp.`})}
+try{const s=JSON.parse(localStorage.getItem('tokomulz'));if(s&&s.items)D=s}catch(e){}
+const save=()=>{try{localStorage.setItem('tokomulz',JSON.stringify(D))}catch(e){}render()};
+const wa=p=>'https://wa.me/6283179950094?text='+encodeURIComponent(`Halo Tokomulz, saya ingin membeli:\nProduk: ${p.n}\nKategori: ${p.c}\nHarga: ${rp(p.h)}\nMohon konfirmasi pesanan saya.`);
+const card=p=>`<article class="card"><span class="badge">${esc(p.c)}</span><h3>${esc(p.n)}</h3><div class="price">${rp(p.h)}</div><p>${esc(p.d)}</p><div class="act"><button class="btn soft" data-a="detail" data-i="${p.id}">Detail Produk</button><a class="btn" target="_blank" rel="noopener" data-a="buy" data-i="${p.id}" href="${wa(p)}">Beli Sekarang</a></div></article>`;
+const row=(t,b)=>`<div class="row"><span>${t}</span><span>${b}</span></div>`,btn=(a,i,t)=>`<button class="btn soft" data-a="${a}" data-i="${i}">${t}</button>`;
+function list(){const q=$('q').value.toLowerCase().trim();$('list').innerHTML=D.items.filter(p=>(cat=='Semua'||p.c==cat)&&(p.c+' '+p.n).toLowerCase().includes(q)).map(card).join('')||'<p>Produk tidak ditemukan. Coba kata kunci atau kategori lain.</p>'}
+let hc;
+function pick(){if(!D.cats.includes(hc))hc=D.cats[0];$('pick').innerHTML='<div class="chips">'+D.cats.map(c=>`<button class="btn ${c==hc?'on':'soft'}" data-a="hc" data-i="${esc(c)}">${esc(c)}</button>`).join('')+'</div>'+D.items.filter(p=>p.c==hc).map(p=>`<a class="tier" href="#produk" data-a="detail" data-i="${p.id}"><span>${esc(p.n)}</span><b>${rp(p.h)}</b></a>`).join('')}
+function render(){
+$('chips').innerHTML=['Semua',...D.cats].map(c=>`<button class="btn ${c==cat?'on':'soft'}" data-a="cat" data-i="${esc(c)}">${esc(c)}</button>`).join('');list();
+$('new').innerHTML=D.items.slice(-3).reverse().map(card).join('');
+const done=D.orders.filter(o=>o.s=='Selesai'),count=p=>done.filter(o=>o.p==p.id).length,best=D.items.filter(count).sort((a,b)=>count(b)-count(a)).slice(0,3);
+$('top').innerHTML=best.map(card).join('')||'<p>Belum ada penjualan selesai.</p>';
+$('stats').innerHTML=[['Total produk',D.items.length],['Total pesanan',D.orders.length],['Pesanan selesai',done.length],['Total penjualan',rp(done.reduce((a,o)=>a+o.h,0))]].map(s=>`<div class="up pad"><small>${s[0]}</small><div class="price">${s[1]}</div></div>`).join('');
+$('mp').innerHTML=D.items.map(p=>row(`${esc(p.c)} ${esc(p.n)}<br><small>${rp(p.h)}</small>`,btn('edit',p.id,'Edit')+' '+btn('del',p.id,'Hapus'))).join('');
+$('mc').innerHTML=D.cats.map((c,i)=>row(esc(c),btn('ren',i,'Ubah nama')+' '+btn('delc',i,'Hapus'))).join('');
+$('mo').innerHTML=D.orders.map((o,i)=>row(`${esc(o.t)}<br><small>${o.w} · ${rp(o.h)}</small>`,`<select data-o="${i}" aria-label="Status">${['Baru','Diproses','Selesai','Batal'].map(s=>`<option${s==o.s?' selected':''}>${s}</option>`).join('')}</select> ${btn('delo',i,'Hapus')}`)).reverse().join('')||'<p>Belum ada pesanan. Pesanan tercatat saat tombol Beli Sekarang ditekan.</p>'}
+function modal(html,fn){const d=$('dlg');d.innerHTML=`<form>${html}<button type="button" class="btn soft">Tutup</button></form>`;d.querySelector('[type=button]').onclick=()=>d.close();d.firstChild.onsubmit=e=>{e.preventDefault();if(fn)fn(e.target.elements);d.close()};d.showModal()}
+function edit(p){modal(`<h3>${p?'Edit':'Tambah'} produk</h3><select name="c" aria-label="Kategori">${D.cats.map(c=>`<option${p&&p.c==c?' selected':''}>${esc(c)}</option>`).join('')}</select><input name="n" placeholder="Nama role" required value="${p?esc(p.n):''}"><input name="h" type="number" min="0" placeholder="Harga (Rp)" required value="${p?p.h:''}"><input name="d" placeholder="Deskripsi singkat" required value="${p?esc(p.d):''}"><button class="btn">Simpan</button>`,f=>{const v={c:f.c.value,n:f.n.value,h:+f.h.value,d:f.d.value};p?Object.assign(p,v):D.items.push({id:Date.now(),...v});save()})}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const{a,i}=el.dataset,p=D.items.find(x=>x.id==i);
+if(a=='hc'){hc=i;pick()}
+if(a=='detail')e.preventDefault();
+if(a=='cat'){cat=i;render()}
+if(a=='buy'){$('dlg').close();D.orders.push({p:p.id,t:p.c+' '+p.n,h:p.h,s:'Baru',w:new Date().toLocaleDateString('id-ID')});setTimeout(save)}
+if(a=='detail')modal(`<span class="badge">${esc(p.c)}</span><h2>${esc(p.n)}</h2><div class="price">${rp(p.h)}</div><p>${esc(p.d)}</p><a class="btn" target="_blank" rel="noopener" data-a="buy" data-i="${p.id}" href="${wa(p)}">Beli Sekarang</a>`);
+if(a=='edit')edit(p);
+if(a.startsWith('del')){if(!el.dataset.ok){el.dataset.ok=1;el.textContent='Yakin hapus?';return}
+if(a=='del')D.items=D.items.filter(x=>x!=p);
+if(a=='delo')D.orders.splice(i,1);
+if(a=='delc'){const c=D.cats[i];if(D.items.some(x=>x.c==c)){el.textContent='Kosongkan produknya dulu';return}D.cats.splice(i,1);if(cat==c)cat='Semua'}save()}
+if(a=='ren'){const o=D.cats[i];modal(`<h3>Ubah nama kategori</h3><input name="n" required value="${esc(o)}"><button class="btn">Simpan</button>`,f=>{const n=f.n.value.trim();if(!n||D.cats.includes(n))return;D.cats[i]=n;D.items.forEach(x=>{if(x.c==o)x.c=n});if(cat==o)cat=n;save()})}});
+$('add').onclick=()=>D.cats.length&&edit();
+$('cf').onsubmit=e=>{e.preventDefault();const n=$('cn').value.trim();if(n&&!D.cats.includes(n)){D.cats.push(n);$('cn').value='';save()}};
+$('mo').onchange=e=>{D.orders[e.target.dataset.o].s=e.target.value;save()};
+$('q').oninput=list;
+$('login').onsubmit=async e=>{e.preventDefault();try{const t=new TextEncoder(),k=await crypto.subtle.importKey('raw',t.encode($('pin').value.trim()),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:t.encode(AUTH.salt),iterations:310000},k,256),x=[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');if(x==AUTH.hash){$('login').hidden=true;$('panel').hidden=false;$('pin').value=''}else $('err').textContent='Kata sandi salah. Coba lagi.'}catch(_){$('err').textContent='Login gagal dimuat. Muat ulang halaman.'}};
+$('mode').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme=='dark'?'light':'dark'};
+$('menu').onclick=()=>$('nav').classList.toggle('open');
+$('nav').onclick=()=>$('nav').classList.remove('open');
+function route(){const a=location.hash=='#admin';document.body.classList.toggle('admin',a);if(a)scrollTo(0,0);else if(location.hash)$(location.hash.slice(1))?.scrollIntoView()}
+const mark=()=>document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("act2",a.hash==(location.hash||"#beranda")));
+onhashchange=()=>{route();mark()};mark();render();route();
+</script></body></html>
